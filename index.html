@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indikator Alami Asam–Basa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --sky:#7ecbff;
+      --ink:#0f172a;
+      --muted:#475569;
+      --card:#ffffff;
+      --ring:#cbd5e1;
+      --accent:#e2f3ff;
+      --shadow:0 8px 20px rgba(2,8,23,.08);
+      --radius:1rem;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Montserrat',sans-serif;background:#f8fafc;color:var(--ink);}
+    header{position:sticky;top:0;z-index:50;background:var(--sky);}
+    nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;}
+    .brand{display:flex;align-items:center;gap:.5rem;font-weight:800;}
+    .brand img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:6px;}
+    .navlinks a{margin-left:.6rem;text-decoration:none;color:#0b1a2a;font-weight:600;padding:.5rem .9rem;border-radius:999px;transition:.2s;}
+    .navlinks a.active{background:#fff;box-shadow:var(--shadow);}
+    .navlinks a:hover{background:var(--accent);}
+    .section{display:none;padding:2rem 1rem;}
+    .section.active{display:block;}
+    .home{min-height:70vh;display:flex;justify-content:center;align-items:center;position:relative;text-align:center;color:#0b1a2a;}
+    .home::before{content:"";position:absolute;inset:0;background:url('https://raw.githubusercontent.com/syafina23022008-ux/bahann/main/gambar%20halaman%20website.webp') center/cover no-repeat;filter:brightness(.7);}
+    .home .inner{position:relative;z-index:1;background:rgba(255,255,255,.8);padding:2rem;border-radius:var(--radius);}
+    .home h1{margin:0;font-size:clamp(1.6rem,4vw,2.5rem);font-weight:800;}
+    .home p{margin:.5rem 0 0;font-weight:600;}
+    .container{max-width:1100px;margin:auto;}
+    .grid-2{display:grid;gap:1rem;}
+    @media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr;align-items:center;}}
+    .card{background:#fff;padding:1.2rem;border-radius:var(--radius);box-shadow:var(--shadow);}
+    .card img{width:100%;max-width:450px;height:auto;border-radius:.8rem;display:block;margin:auto;}
+    .center{text-align:center;}
+    select{padding:.6rem .9rem;border-radius:.6rem;border:1px solid var(--ring);font-weight:600;}
+    .color-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-top:1rem;}
+    .color-card{padding:1rem;border-radius:.8rem;box-shadow:var(--shadow);font-weight:700;text-align:center;cursor:pointer;position:relative;}
+    .color-card.selected{outline:3px solid #111827;}
+    .tick{position:absolute;top:.4rem;right:.4rem;background:rgba(0,0,0,.7);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0;}
+    .color-card.selected .tick{opacity:1;}
+    .info{margin-top:1rem;padding:1rem;background:#fff;border-radius:.8rem;box-shadow:var(--shadow);text-align:left;}
+    .info b{font-weight:800;}
+    footer{text-align:center;color:#64748b;padding:2rem .5rem;}
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">
+        <img src="https://raw.githubusercontent.com/syafina23022008-ux/bahann/main/logo%20smansa.png" alt="Logo Smansa">
+        <span>KELOMPOK 3 XII A1 2025/2026</span>
+      </div>
+      <div class="navlinks">
+        <a href="#home" class="active" data-section="home">Home</a>
+        <a href="#materi" data-section="materi">Materi</a>
+        <a href="#uji" data-section="uji">Uji Indikator</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="section home active" id="home">
+    <div class="inner">
+      <h1>INDIKATOR ALAMI ASAM-BASA</h1>
+      <p>Ready to Study?</p>
+    </div>
+  </section>
+
+  <section class="section" id="materi">
+    <div class="container grid-2">
+      <div class="card">
+        <img src="https://raw.githubusercontent.com/syafina23022008-ux/bahann/main/foto%20praktikum.jpg" alt="Praktikum">
+      </div>
+      <div class="card">
+        <h2>Dasar Teori</h2>
+        <p>Asam dan basa adalah larutan elektrolit yang dikenal dengan ciri khasnya, seperti asam yang memiliki rasa masam dan basa yang memiliki rasa pahit.</p>
+        <p>Menurut Kamus Besar Bahasa Indonesia (KBBI), asam adalah zat yang dapat memberikan proton, zat yang dapat membentuk ikatan kovalen dengan menerima sepasang elektron. Sedangkan basa adalah senyawa yang cenderung menyumbangkan sepasang elektron untuk dipakai bersama-sama dan menerima proton.</p>
+        <p>Larutan asam-basa dapat diidentifikasi menggunakan indikator. Indikator asam-basa adalah zat yang dalam larutan asam dan basa memiliki warna yang berbeda. Dengan adanya perbedaan warna tersebut, kita dapat membedakan larutan asam dan basa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="uji">
+    <div class="container center">
+      <h2>Yuk Pilih Indikatornya!</h2>
+      <select id="indicator">
+        <option value="">-- Pilih Indikator --</option>
+      </select>
+      <div id="uji-content" style="margin-top:1.5rem;display:none;">
+        <div class="card">
+          <img id="indicator-image" src="" alt="Gambar Indikator" style="max-width:300px;">
+          <p><b>Warna Awal:</b> <span id="initial-color">-</span></p>
+          <p><b>Pilihan Perubahan Warna</b></p>
+          <div id="color-list" class="color-list"></div>
+          <div id="variant-wrap" style="margin-top:.8rem;display:none;">
+            <select id="variant-select"></select>
+          </div>
+          <div id="info" class="info" style="display:none;">
+            <div><b>pH:</b> <span id="info-ph"></span></div>
+            <div><b>Sifat:</b> <span id="info-sifat"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><marquee onmouseover="this.stop()" onmouseout="this.start()" bgcolor="yellow"><b><i>&copy 2025 Kelompok 3 XII A1 • Indikator Alami Asam–Basa
+</b></i></marquee>
+</footer>
+
+<script>
+const DATA=[
+ {nama:"Buah Naga (Hylocereus spp.)",initial:"Merah keunguan",image:"https://raw.githubusercontent.com/syafina23022008-ux/bahann/main/buah%20naga.jpg",options:[
+  {color:"Merah muda",variants:[{ph:"pH 1 - pH 5",sifat:"asam"}]},
+  {color:"Pink",variants:[{ph:"pH 8 - 10",sifat:"basa"}]},
+  {color:"Kuning",variants:[{ph:"pH 13",sifat:"basa kuat"}]}
+ ]},
+ {nama:"Kencana Ungu (Ruellia simplex)",initial:"Ungu",image:"https://raw.githubusercontent.com/syafina23022008-ux/bahann/main/kencana%20ungu.jpg",options:[
+  {color:"Krim",variants:[{ph:"pH 1 - pH 2",sifat:"asam"},{ph:"pH 4 - pH 5",sifat:"asam"},{ph:"pH 8",sifat:"basa"}]},
+  {color:"Hijau",variants:[{ph:"pH 3",sifat:"asam"}]},
+  {color:"Kuning",variants:[{ph:"pH 9 - pH 13",sifat:"basa"}]}
+ ]},
+ {nama:"Bunga Sepatu (Hibiscus rosa-sinensis)",initial:"Merah pekat",image:"https://raw.githubusercontent.com/syafina23022008-ux/bahann/main/kembang%20sepatu.jpg",options:[
+  {color:"Merah",variants:[{ph:"pH 1 - pH 2",sifat:"asam"},{ph:"pH 5",sifat:"asam"}]},
+  {color:"Hijau",variants:[{ph:"pH 3",sifat:"asam"},{ph:"pH 9 - 10",sifat:"basa"}]},
+  {color:"Pink",variants:[{ph:"pH 4",sifat:"asam"},{ph:"pH 8",sifat:"basa"}]},
+  {color:"Kuning",variants:[{ph:"pH 13",sifat:"basa kuat"}]}
+ ]}
+];
+const COLOR_MAP={"Merah muda":"#f8b4c4","Pink":"#ffc0cb","Kuning":"#fde68a","Krim":"#f5e9d2","Hijau":"#a7f3d0","Merah":"#fca5a5","Ungu":"#c4b5fd","Merah pekat":"#ef4444","Merah keunguan":"#e879f9"};
+
+const navLinks=document.querySelectorAll('.navlinks a');
+const sections=document.querySelectorAll('.section');
+navLinks.forEach(link=>{
+  link.addEventListener('click',e=>{
+    e.preventDefault();
+    navLinks.forEach(l=>l.classList.remove('active'));
+    link.classList.add('active');
+    sections.forEach(s=>s.classList.remove('active'));
+    document.getElementById(link.dataset.section).classList.add('active');
+  });
+});
+
+const indicatorSelect=document.getElementById('indicator');
+const ujiContent=document.getElementById('uji-content');
+const img=document.getElementById('indicator-image');
+const initial=document.getElementById('initial-color');
+const colorList=document.getElementById('color-list');
+const variantWrap=document.getElementById('variant-wrap');
+const variantSelect=document.getElementById('variant-select');
+const info=document.getElementById('info');
+const infoPH=document.getElementById('info-ph');
+const infoSifat=document.getElementById('info-sifat');
+
+DATA.forEach((d,i)=>{
+  const opt=document.createElement('option');
+  opt.value=i; opt.textContent=d.nama;
+  indicatorSelect.appendChild(opt);
+});
+
+indicatorSelect.addEventListener('change',()=>{
+  const i=indicatorSelect.value;
+  if(i===""){ujiContent.style.display="none";return;}
+  const item=DATA[i];ujiContent.style.display="block";
+  img.src=item.image;initial.textContent=item.initial;
+  renderColors(item.options);clearInfo();
+});
+
+function renderColors(options){
+  colorList.innerHTML="";
+  options.forEach(opt=>{
+    const el=document.createElement('div');
+    el.className="color-card";el.style.background=COLOR_MAP[opt.color]||"#fff";
+    el.innerHTML=`<div class="tick">✓</div>${opt.color}`;
+    el.addEventListener('click',()=>onColorClick(opt,el));
+    colorList.appendChild(el);
+  });
+}
+function onColorClick(opt,card){
+  document.querySelectorAll('.color-card').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected');
+  if(opt.variants.length>1){
+    variantWrap.style.display="block";variantSelect.innerHTML="";
+    opt.variants.forEach((v,i)=>{
+      const o=document.createElement('option');o.value=i;o.textContent=`${v.ph} • ${v.sifat}`;variantSelect.appendChild(o);
+    });
+    variantSelect.onchange=()=>showInfo(opt.variants[variantSelect.value]);
+    showInfo(opt.variants[0]);
+  }else{
+    variantWrap.style.display="none";showInfo(opt.variants[0]);
+  }
+}
+function showInfo(v){info.style.display="block";infoPH.textContent=v.ph;infoSifat.textContent=v.sifat;}
+function clearInfo(){info.style.display="none";infoPH.textContent="";infoSifat.textContent="";variantWrap.style.display="none";}
+</script>
+</body>
+</html>
